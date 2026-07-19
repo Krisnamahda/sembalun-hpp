@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="/images/logo.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> — Riwayat HPP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo-link">
+      <div class="logo-mark"><img src="/images/logo.png" alt="Logo Sembalun"></div>
+      <div>
+        <div class="logo-name">HPP Sembalun</div>
+        <div class="logo-sub">Kalkulator UMKM</div>
+      </div>
+    </a>
+    <div class="header-spacer"></div>
+    <nav class="header-nav">
+      <a href="/" class="nav-item">🧮 Kalkulator</a>
+      <a href="/history" class="nav-item active">📋 Riwayat</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-dot"></span>
+      Riwayat Perhitungan
+    </div>
+    <h1 class="hero-title">
+      Semua <em>Perhitungan</em>
+      <span class="hero-title-line2">Tersimpan di Sini</span>
+    </h1>
+    <p class="hero-desc">
+      Lihat detail, unduh PDF, atau hapus perhitungan yang pernah kamu simpan. Pantau perkembangan usahamu dari waktu ke waktu.
+    </p>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 52" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,52 C360,0 1080,0 1440,52 L1440,52 L0,52 Z"/>
+  </svg>
+</section>
+
+<!-- MAIN -->
+<main class="main-wrap">
+
+  <!-- Stats Row -->
+  <div class="step-label">
+    <div class="step-num">📊</div>
+    <div class="step-text">Statistik Keseluruhan</div>
+    <div class="step-line"></div>
+  </div>
+
+  <div class="stats-row" id="stats-row">
+    <div class="stat-card">
+      <div class="stat-card-icon">📝</div>
+      <div>
+        <div class="stat-label">Total Perhitungan</div>
+        <div class="stat-val" id="stat-total"><span class="skeleton" style="display:inline-block;width:40px;height:26px"></span></div>
+        <div class="stat-sub">disimpan sejauh ini</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-icon">📈</div>
+      <div>
+        <div class="stat-label">Rata-rata Untung</div>
+        <div class="stat-val" id="stat-margin"><span class="skeleton" style="display:inline-block;width:56px;height:26px"></span></div>
+        <div class="stat-sub">dari semua produk</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-icon">💰</div>
+      <div>
+        <div class="stat-label">Total Biaya Dihitung</div>
+        <div class="stat-val" id="stat-biaya"><span class="skeleton" style="display:inline-block;width:72px;height:26px"></span></div>
+        <div class="stat-sub">dari semua perhitungan</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- History List -->
+  <div class="step-label" style="margin-top:8px">
+    <div class="step-num">📋</div>
+    <div class="step-text">Daftar Perhitungan Tersimpan</div>
+    <div class="step-line"></div>
+  </div>
+  <p style="font-size:13px;color:var(--ink-300);margin:-8px 0 16px;">
+    Riwayat ini hanya bisa dilihat dari HP/komputer yang kamu pakai sekarang — tidak tercampur dengan riwayat orang lain.
+  </p>
+
+  <div class="history-list-wrap">
+    <div class="history-search-bar">
+      <input type="text" id="search-input" placeholder="🔍 Cari nama produk..." oninput="filterHistory()">
+      <select class="history-sort-sel" id="sort-sel" onchange="filterHistory()">
+        <option value="newest">Terbaru</option>
+        <option value="oldest">Terlama</option>
+        <option value="margin_high">Untung Tertinggi</option>
+        <option value="margin_low">Untung Terendah</option>
+        <option value="cost_high">Biaya Terbesar</option>
+      </select>
+    </div>
+
+    <div id="history-list"></div>
+
+    <div id="empty-state" class="empty-state" style="display:none">
+      <div class="es-icon">📭</div>
+      <div class="es-title">Belum ada perhitungan tersimpan</div>
+      <div class="es-desc">Buat dan simpan perhitungan HPP pertamamu sekarang!</div>
+      <a href="/" class="empty-link">🧮 Mulai Hitung Sekarang →</a>
+    </div>
+
+    <div id="empty-search" class="empty-state" style="display:none">
+      <div class="es-icon">🔍</div>
+      <div class="es-title">Tidak ditemukan</div>
+      <div class="es-desc">Tidak ada perhitungan yang cocok dengan pencarianmu.</div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-logo"><img src="/images/logo.png" alt="Logo Sembalun"></div>
+  <div class="footer-name">Kalkulator HPP UMKM</div>
+  <div class="footer-sub">Kalkulator Harga Pokok Produksi untuk pelaku UMKM Desa Sembalun</div>
+  <div class="footer-links">
+    <a href="/" class="footer-link">Kalkulator</a>
+    <a href="/history" class="footer-link">Riwayat</a>
+  </div>
+</footer>
+
+<script>
+  let allData = [];
+
+  function fmt(n)  { return Math.round(n).toLocaleString('id-ID'); }
+  function fmtK(n) { return n >= 1e6 ? 'Rp ' + (n/1e6).toFixed(1) + ' jt' : 'Rp ' + fmt(n); }
+  function esc(s)  { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function getKatEmoji(kat) {
+    const map = {
+      'Makanan & Minuman': '🍽️',
+      'Kerajinan Tangan':  '🎨',
+      'Pertanian':         '🌾',
+      'Peternakan':        '🐄',
+      'Olahan Hasil Bumi': '🌿',
+      'Lainnya':           '📦',
+    };
+    return map[kat] || '📦';
+  }
+
+  function marginClass(margin) {
+    if (margin >= 25) return 'ok';
+    if (margin >= 10) return 'warn';
+    return 'bad';
+  }
+
+  function renderList(data) {
+    const list = document.getElementById('history-list');
+    const emptySearch = document.getElementById('empty-search');
+    const emptyState  = document.getElementById('empty-state');
+
+    if (!data.length && allData.length > 0) {
+      emptySearch.style.display = 'block';
+      emptyState.style.display = 'none';
+      list.innerHTML = '';
+      return;
+    }
+    emptySearch.style.display = 'none';
+
+    list.innerHTML = data.map(item => {
+      const tgl = new Date(item.created_at).toLocaleDateString('id-ID', {
+        year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+      const emoji   = getKatEmoji(item.kategori);
+      const mClass  = marginClass(item.margin_actual);
+      const katHtml = item.kategori
+        ? `<span class="hi-kat">${esc(item.kategori)}</span>`
+        : '';
+
+      return `
+        <div class="history-item">
+          <div class="hi-avatar">${emoji}</div>
+          <div class="hi-body">
+            <div class="hi-name">${esc(item.name)}</div>
+            <div class="hi-meta">
+              ${katHtml}
+              <span class="hi-date">🕐 ${tgl}</span>
+              <span class="hi-margin-badge ${mClass}">${item.margin_actual.toFixed(1)}% untung</span>
+            </div>
+            <div class="hi-numbers">
+              <div class="hi-num">
+                <div class="hi-num-label">HPP / Porsi</div>
+                <div class="hi-num-val">Rp ${fmt(item.hpp_per_porsi)}</div>
+              </div>
+              <div class="hi-num">
+                <div class="hi-num-label">Harga Jual</div>
+                <div class="hi-num-val">Rp ${fmt(item.harga_jual)}</div>
+              </div>
+              <div class="hi-num">
+                <div class="hi-num-label">Porsi</div>
+                <div class="hi-num-val">${item.porsi} pcs</div>
+              </div>
+              <div class="hi-num">
+                <div class="hi-num-label">Total Biaya</div>
+                <div class="hi-num-val">${fmtK(item.total_batch)}</div>
+              </div>
+            </div>
+          </div>
+          <div class="hi-actions">
+            <button class="hi-action" onclick="window.location='/detail/${item.id}'">👁 Detail</button>
+            <button class="hi-action" onclick="window.location='/api/calculator/export/${item.id}'">📄 PDF</button>
+            <button class="hi-action delete" onclick="hapus(${item.id}, this)">🗑</button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function filterHistory() {
+    const q    = document.getElementById('search-input').value.toLowerCase();
+    const sort = document.getElementById('sort-sel').value;
+
+    let data = [...allData].filter(d => d.name.toLowerCase().includes(q));
+
+    if (sort === 'newest')      data.sort((a,b) => new Date(b.created_at) - new Date(a.created_at));
+    if (sort === 'oldest')      data.sort((a,b) => new Date(a.created_at) - new Date(b.created_at));
+    if (sort === 'margin_high') data.sort((a,b) => b.margin_actual - a.margin_actual);
+    if (sort === 'margin_low')  data.sort((a,b) => a.margin_actual - b.margin_actual);
+    if (sort === 'cost_high')   data.sort((a,b) => b.total_batch - a.total_batch);
+
+    renderList(data);
+  }
+
+  async function loadHistory() {
+    try {
+      const res  = await fetch('/api/history');
+      const data = await res.json();
+      allData = data;
+
+      const emptyState = document.getElementById('empty-state');
+      if (!data.length) {
+        emptyState.style.display = 'block';
+        document.getElementById('stat-total').textContent  = '0';
+        document.getElementById('stat-margin').textContent = '—';
+        document.getElementById('stat-biaya').textContent  = '—';
+        return;
+      }
+
+      /* Stats */
+      const totalBiaya = data.reduce((s, d) => s + (d.total_batch || 0), 0);
+      const avgMargin  = data.reduce((s, d) => s + (d.margin_actual || 0), 0) / data.length;
+      document.getElementById('stat-total').textContent  = data.length;
+      document.getElementById('stat-margin').textContent = avgMargin.toFixed(1) + '%';
+      document.getElementById('stat-biaya').textContent  = fmtK(totalBiaya);
+
+      filterHistory();
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  async function hapus(id, btn) {
+    if (!confirm('Yakin ingin menghapus perhitungan ini?')) return;
+    const orig = btn.innerHTML;
+    btn.innerHTML = '⏳';
+    btn.disabled  = true;
+    const res = await fetch('/api/history/' + id, { method: 'DELETE' });
+    if (res.ok) {
+      allData = allData.filter(d => d.id !== id);
+      filterHistory();
+      /* Re-calc stats */
+      const totalBiaya = allData.reduce((s,d) => s+(d.total_batch||0), 0);
+      const avgMargin  = allData.length ? allData.reduce((s,d) => s+(d.margin_actual||0), 0) / allData.length : 0;
+      document.getElementById('stat-total').textContent  = allData.length;
+      document.getElementById('stat-margin').textContent = allData.length ? avgMargin.toFixed(1)+'%' : '—';
+      document.getElementById('stat-biaya').textContent  = allData.length ? fmtK(totalBiaya) : '—';
+    } else {
+      btn.innerHTML = orig;
+      btn.disabled  = false;
+      alert('Gagal menghapus. Coba lagi.');
+    }
+  }
+
+  loadHistory();
+</script>
+
+</body>
+</html>

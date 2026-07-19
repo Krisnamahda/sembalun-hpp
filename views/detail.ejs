@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="/images/logo.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> — Detail HPP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo-link">
+      <div class="logo-mark"><img src="/images/logo.png" alt="Logo Sembalun"></div>
+      <div>
+        <div class="logo-name">HPP Sembalun</div>
+        <div class="logo-sub">Kalkulator UMKM</div>
+      </div>
+    </a>
+    <div class="header-spacer"></div>
+    <nav class="header-nav">
+      <a href="/" class="nav-item">🧮 Kalkulator</a>
+      <a href="/history" class="nav-item">📋 Riwayat</a>
+    </nav>
+  </div>
+</header>
+
+<main class="main-wrap" style="padding-top: 32px;">
+
+  <!-- HERO CARD (dark) -->
+  <div class="detail-hero-card">
+    <div>
+      <% if (calculation.kategori) { %>
+        <div class="detail-hero-kat"><%= calculation.kategori %></div>
+      <% } %>
+      <div class="detail-hero-name"><%= calculation.name %></div>
+      <div class="detail-hero-ts">
+        🕐 <%= new Date(calculation.created_at).toLocaleDateString('id-ID', {
+          weekday:'long', year:'numeric', month:'long', day:'numeric',
+          hour:'2-digit', minute:'2-digit'
+        }) %>
+      </div>
+      <% if (calculation.catatan) { %>
+        <div class="detail-hero-note">📝 <%= calculation.catatan %></div>
+      <% } %>
+    </div>
+    <div class="detail-hero-actions">
+      <a href="/history" class="btn-back">← Kembali</a>
+      <button class="btn-export" onclick="window.location='/api/calculator/export/<%= calculation.id %>'">📄 Export PDF</button>
+    </div>
+  </div>
+
+  <!-- Ringkasan Metric -->
+  <div class="step-label">
+    <div class="step-num">📊</div>
+    <div class="step-text">Ringkasan Perhitungan</div>
+    <div class="step-line"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="m-icon">💰</div>
+          <div class="m-label">Total Biaya Produksi</div>
+          <div class="m-val mono">Rp <%= Math.round(calculation.total_batch).toLocaleString('id-ID') %></div>
+          <div class="m-sub"><%= items.length %> jenis bahan</div>
+        </div>
+        <div class="metric-card highlight">
+          <div class="m-icon">🏷️</div>
+          <div class="m-label">HPP per Porsi</div>
+          <div class="m-val mono">Rp <%= Math.round(calculation.hpp_per_porsi).toLocaleString('id-ID') %></div>
+          <div class="m-sub"><%= calculation.porsi %> porsi sekali produksi</div>
+        </div>
+        <div class="metric-card">
+          <div class="m-icon">💵</div>
+          <div class="m-label">Harga Jual</div>
+          <div class="m-val mono">Rp <%= Math.round(calculation.harga_jual).toLocaleString('id-ID') %></div>
+          <div class="m-sub">target untung <%= calculation.target_margin %>%</div>
+        </div>
+        <div class="metric-card">
+          <div class="m-icon">📈</div>
+          <div class="m-label">Untung per Porsi</div>
+          <div class="m-val mono <%= calculation.profit_per_porsi >= 0 ? 'positive' : 'negative' %>">
+            Rp <%= Math.round(calculation.profit_per_porsi).toLocaleString('id-ID') %>
+          </div>
+          <div class="m-sub">untung <%= calculation.margin_actual.toFixed(1) %>%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Analisis Margin -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-head-left">
+        <div class="card-icon-wrap">📈</div>
+        <div>
+          <div class="card-title">Untung vs Target</div>
+          <div class="card-subtitle">Bandingkan untung yang kamu dapat dengan targetmu</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <%
+        const ok  = calculation.margin_actual >= calculation.target_margin;
+        const mid = calculation.margin_actual >= calculation.target_margin * 0.6;
+        const alertCls = ok ? 'ok' : mid ? 'warn' : 'bad';
+        const alertIcon = ok ? '🎉' : mid ? '⚠️' : '🚨';
+        const barFillCls = ok ? '' : mid ? 'warn' : 'danger';
+        const scaleMax = Math.max(calculation.margin_actual, calculation.target_margin, 1) * 1.15;
+        const barPct = Math.min(100, Math.max((calculation.margin_actual / scaleMax) * 100, 0));
+        const targetLinePct = Math.min(100, Math.max((calculation.target_margin / scaleMax) * 100, 0));
+      %>
+      <div class="alert-box <%= alertCls %>">
+        <div class="alert-icon"><%= alertIcon %></div>
+        <div class="alert-text">
+          <strong>Untung: <%= calculation.margin_actual.toFixed(1) %>% (target: <%= calculation.target_margin %>%)</strong>
+          <span>
+            <% if (ok) { %>Untungnya sudah lebih dari target. Usaha ini menguntungkan!
+            <% } else if (mid) { %>Untungnya hampir sesuai target, sedikit lagi.
+            <% } else { %>Untungnya masih jauh dari target. Coba cek lagi harga bahan atau harga jual.<% } %>
+          </span>
+        </div>
+      </div>
+      <div class="margin-bar-container">
+        <div class="margin-bar-header">
+          <div class="margin-bar-left">Untung saat ini: <strong><%= calculation.margin_actual.toFixed(1) %>%</strong></div>
+          <div class="margin-bar-right">Target: <%= calculation.target_margin %>%</div>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill <%= barFillCls %>" style="width:<%= barPct %>%"></div>
+          <div class="bar-target-line" style="left:<%= targetLinePct %>%"></div>
+        </div>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-cell">
+          <div class="cc-label">Harga Minimal (supaya tidak rugi)</div>
+          <div class="cc-val">Rp <%= Math.round(calculation.hpp_per_porsi).toLocaleString('id-ID') %></div>
+        </div>
+        <div class="compare-cell">
+          <div class="cc-label">Untung Total</div>
+          <div class="cc-val">Rp <%= Math.round(calculation.profit_per_porsi * calculation.porsi).toLocaleString('id-ID') %></div>
+        </div>
+        <div class="compare-cell">
+          <div class="cc-label">Harga Jual yang Dipakai</div>
+          <div class="cc-val">Rp <%= Math.round(calculation.harga_jual).toLocaleString('id-ID') %></div>
+        </div>
+        <div class="compare-cell">
+          <div class="cc-label">Jumlah Porsi</div>
+          <div class="cc-val"><%= calculation.porsi %> porsi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Bahan -->
+  <div class="step-label">
+    <div class="step-num">📦</div>
+    <div class="step-text">Detail Bahan Baku</div>
+    <div class="step-line"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-no">#</th>
+              <th class="col-nama">Nama Bahan</th>
+              <th class="col-qty">Qty</th>
+              <th class="col-sat">Satuan</th>
+              <th class="col-hrg">Harga (Rp)</th>
+              <th class="col-tot">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% items.forEach(function(item, i) { %>
+            <tr>
+              <td class="col-no"><span class="row-num"><%= i+1 %></span></td>
+              <td style="font-weight:600; font-size:14px"><%= item.nama %></td>
+              <td style="font-size:13px"><%= item.qty %></td>
+              <td style="font-size:13px; color:var(--ink-400)"><%= item.satuan %></td>
+              <td style="font-family:'JetBrains Mono',monospace; font-size:13px">Rp <%= Math.round(item.harga).toLocaleString('id-ID') %></td>
+              <td><span class="cell-total">Rp <%= Math.round(item.subtotal).toLocaleString('id-ID') %></span></td>
+            </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cost Breakdown Visual -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-head-left">
+        <div class="card-icon-wrap">🔍</div>
+        <div>
+          <div class="card-title">Porsi Biaya per Bahan</div>
+          <div class="card-subtitle">Diurutkan dari yang paling mahal</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="detail-list">
+        <%
+          const sorted = [...items].sort((a,b) => b.subtotal - a.subtotal);
+          const total  = items.reduce((s,i) => s + i.subtotal, 0);
+        %>
+        <% sorted.forEach(function(item, idx) { %>
+          <% const pct = total > 0 ? (item.subtotal / total * 100) : 0; %>
+          <div class="detail-item">
+            <div class="di-rank"><%= idx + 1 %></div>
+            <div class="di-body">
+              <div class="di-name"><%= item.nama || '(tanpa nama)' %></div>
+              <div class="di-meta"><%= item.qty %> <%= item.satuan %> · Rp <%= Math.round(item.harga).toLocaleString('id-ID') %> / <%= item.satuan %></div>
+              <div class="di-bar-wrap">
+                <div class="di-bar-fill" style="width:<%= pct %>%"></div>
+              </div>
+            </div>
+            <div class="di-right">
+              <span class="di-amount">Rp <%= Math.round(item.subtotal).toLocaleString('id-ID') %></span>
+              <span class="di-pct"><%= pct.toFixed(1) %>%</span>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:24px;">
+    <a href="/history" class="btn-secondary">← Kembali ke Riwayat</a>
+    &nbsp;
+    <button class="btn-primary" onclick="window.location='/api/calculator/export/<%= calculation.id %>'">
+      📄 Export PDF
+    </button>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-logo"><img src="/images/logo.png" alt="Logo Sembalun"></div>
+  <div class="footer-name">Kalkulator HPP UMKM</div>
+  <div class="footer-sub">Kalkulator Harga Pokok Produksi untuk pelaku UMKM Desa Sembalun</div>
+  <div class="footer-links">
+    <a href="/" class="footer-link">Kalkulator</a>
+    <a href="/history" class="footer-link">Riwayat</a>
+  </div>
+</footer>
+
+</body>
+</html>

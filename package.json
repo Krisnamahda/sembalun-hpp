@@ -1,0 +1,19 @@
+{
+  "name": "hpp-sembalun",
+  "version": "1.0.0",
+  "description": "Kalkulator HPP UMKM Desa Sembalun",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "ejs": "^3.1.10",
+    "express": "^4.18.2",
+    "pdfkit": "^0.13.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

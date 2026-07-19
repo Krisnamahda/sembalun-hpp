@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="/images/logo.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> — Kalkulator HPP UMKM Sembalun</title>
+  <meta name="description" content="Kalkulator HPP untuk UMKM Desa Sembalun. Hitung Harga Pokok Produksi dengan mudah, cepat, dan akurat.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo-link">
+      <div class="logo-mark"><img src="/images/logo.png" alt="Logo Sembalun"></div>
+      <div>
+        <div class="logo-name">HPP Sembalun</div>
+        <div class="logo-sub">Kalkulator UMKM</div>
+      </div>
+    </a>
+    <div class="header-spacer"></div>
+    <nav class="header-nav">
+      <a href="/" class="nav-item active">🧮 Kalkulator</a>
+      <a href="/history" class="nav-item">📋 Riwayat</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-dot"></span>
+      Untuk UMKM Desa Sembalun
+    </div>
+    <h1 class="hero-title">
+      Hitung <em>HPP</em> Produkmu
+      <span class="hero-title-line2">Tepat &amp; Menguntungkan</span>
+    </h1>
+    <p class="hero-desc">
+      Masukkan bahan-bahan yang dipakai, aplikasi ini akan langsung menghitung harga jual yang pas supaya usahamu untung — tidak perlu rumus rumit.
+    </p>
+    <div class="hero-features">
+      <div class="hero-feature"><span class="hero-feature-icon">⚡</span> Hasil instan</div>
+      <div class="hero-feature"><span class="hero-feature-icon">📱</span> Bisa di HP</div>
+      <div class="hero-feature"><span class="hero-feature-icon">💾</span> Data tersimpan</div>
+      <div class="hero-feature"><span class="hero-feature-icon">📄</span> Export PDF</div>
+      <div class="hero-feature"><span class="hero-feature-icon">📊</span> Analisis biaya</div>
+    </div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 52" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,52 C360,0 1080,0 1440,52 L1440,52 L0,52 Z"/>
+  </svg>
+</section>
+
+<!-- MAIN -->
+<main class="main-wrap">
+
+  <!-- STEP 1: BAHAN -->
+  <div class="step-label">
+    <div class="step-num">1</div>
+    <div class="step-text">Daftar Bahan &amp; Biaya Produksi</div>
+    <div class="step-line"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-head-left">
+        <div class="card-icon-wrap">📦</div>
+        <div>
+          <div class="card-title">Bahan &amp; Biaya</div>
+          <div class="card-subtitle">Semua bahan yang dipakai dalam satu kali produksi</div>
+        </div>
+      </div>
+      <div class="card-badge" id="bahan-badge">0 bahan</div>
+    </div>
+    <div class="card-body">
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-no">#</th>
+              <th class="col-nama">Nama Bahan</th>
+              <th class="col-qty">Qty</th>
+              <th class="col-sat">Satuan</th>
+              <th class="col-hrg">Harga (Rp)</th>
+              <th class="col-tot">Subtotal</th>
+              <th class="col-del"></th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="tbl-footer">
+        <button class="btn-add-row" id="btn-add-row">＋ Tambah Bahan</button>
+        <div>
+          <span class="tbl-total-label">Total Semua Bahan: </span>
+          <span class="tbl-total-val" id="grand-total">Rp 0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: PENGATURAN -->
+  <div class="step-label" style="margin-top:8px">
+    <div class="step-num">2</div>
+    <div class="step-text">Atur Jumlah Produksi &amp; Target Untung</div>
+    <div class="step-line"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-head-left">
+        <div class="card-icon-wrap">⚙️</div>
+        <div>
+          <div class="card-title">Pengaturan Produksi</div>
+          <div class="card-subtitle">Isi jumlah produksi dan berapa persen untung yang kamu mau</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="settings-grid">
+
+        <div class="field">
+          <label for="nama">Nama Produk / Perhitungan</label>
+          <input type="text" id="nama" placeholder="cth: Keripik Bawang Sembalun">
+          <div class="field-hint">untuk disimpan ke riwayat</div>
+        </div>
+
+        <div class="field">
+          <label for="kategori">Kategori Usaha</label>
+          <select id="kategori">
+            <option value="">-- Pilih kategori --</option>
+            <option>Makanan &amp; Minuman</option>
+            <option>Kerajinan Tangan</option>
+            <option>Pertanian</option>
+            <option>Peternakan</option>
+            <option>Olahan Hasil Bumi</option>
+            <option>Lainnya</option>
+          </select>
+          <div class="field-hint">jenis usahamu</div>
+        </div>
+
+        <div class="field">
+          <label for="porsi">Jumlah Porsi yang Dihasilkan</label>
+          <input type="number" id="porsi" value="10" min="1">
+          <div class="field-hint">berapa porsi/bungkus jadi dalam satu kali produksi</div>
+        </div>
+
+        <div class="field">
+          <label>Target Untung (Margin)</label>
+          <div class="slider-wrap">
+            <div style="display:flex;align-items:baseline;gap:4px;margin-bottom:10px">
+              <span class="slider-val-display"><span id="margin-display">30</span><sup>%</sup></span>
+            </div>
+            <div class="slider-track-custom">
+              <div class="slider-fill" id="margin-slider-fill" style="width:30%"></div>
+              <input type="range" id="margin-slider" min="0" max="100" value="30" step="1">
+            </div>
+            <div class="slider-labels"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+          </div>
+          <div class="field-hint">makin tinggi persennya, makin mahal harga jualnya</div>
+          <input type="hidden" id="margin" value="30">
+        </div>
+
+        <div class="field span-2">
+          <label for="hjual">Harga Jual Sekarang (Rp) — boleh dikosongkan</label>
+          <input type="number" id="hjual" placeholder="Kosongkan kalau mau dihitung otomatis">
+          <div class="field-hint">isi kalau kamu sudah punya harga jual, biar bisa dicek untungnya berapa persen</div>
+        </div>
+
+        <div class="field span-2">
+          <label for="catatan">Catatan (opsional)</label>
+          <input type="text" id="catatan" placeholder="cth: produksi musim panen, harga bahan Juni 2025">
+          <div class="field-hint">catatan tambahan untuk referensi di riwayat</div>
+        </div>
+
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-primary" onclick="hitung()">🧮 Hitung HPP &amp; Harga Jual</button>
+        <button class="btn-save" id="btn-save" onclick="saveCalculation()">💾 Simpan ke Riwayat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3: HASIL -->
+  <div id="results-section">
+
+    <div class="step-label" style="margin-top:8px">
+      <div class="step-num">3</div>
+      <div class="step-text">Hasil Perhitungan</div>
+      <div class="step-line"></div>
+    </div>
+
+    <!-- Ringkasan -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-head-left">
+          <div class="card-icon-wrap">📊</div>
+          <div>
+            <div class="card-title">Ringkasan Hasil</div>
+            <div class="card-subtitle">Rangkuman hasil perhitunganmu</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="metric-grid" id="metric-grid"></div>
+      </div>
+    </div>
+
+    <!-- Analisis Margin -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-head-left">
+          <div class="card-icon-wrap">📈</div>
+          <div>
+            <div class="card-title">Untung vs Target</div>
+            <div class="card-subtitle">Bandingkan untung yang kamu dapat dengan targetmu</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body" id="margin-body"></div>
+    </div>
+
+    <!-- Detail Biaya -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-head-left">
+          <div class="card-icon-wrap">🔍</div>
+          <div>
+            <div class="card-title">Detail Biaya per Bahan</div>
+            <div class="card-subtitle">Diurutkan dari yang paling mahal</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body" id="detail-body"></div>
+    </div>
+
+    <!-- Top 3 Podium -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-head-left">
+          <div class="card-icon-wrap">🏆</div>
+          <div>
+            <div class="card-title">3 Bahan Paling Mahal</div>
+            <div class="card-subtitle">Coba cari bahan pengganti yang lebih murah di sini</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body" id="top3-body"></div>
+    </div>
+
+    <!-- Tips Cerdas -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-head-left">
+          <div class="card-icon-wrap">💡</div>
+          <div>
+            <div class="card-title">Tips Cerdas untuk Usahamu</div>
+            <div class="card-subtitle">Saran berdasarkan hasil hitunganmu</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body" id="tips-body"></div>
+    </div>
+
+  </div>
+  <!-- /results-section -->
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-logo"><img src="/images/logo.png" alt="Logo Sembalun"></div>
+  <div class="footer-name">Kalkulator HPP UMKM</div>
+  <div class="footer-sub">
+    Kalkulator Harga Pokok Produksi untuk pelaku UMKM Desa Sembalun
+  </div>
+  <div class="footer-links">
+    <a href="/" class="footer-link">Kalkulator</a>
+    <a href="/history" class="footer-link">Riwayat</a>
+  </div>
+</footer>
+
+<script src="/script.js"></script>
+<script>
+  /* Sync hidden margin input from slider */
+  document.getElementById('margin-slider').addEventListener('input', function() {
+    document.getElementById('margin').value = this.value;
+  });
+</script>
+
+</body>
+</html>
